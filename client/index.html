@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock Paper Scissors - Multiplayer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🪨📄✂️ Rock Paper Scissors</h1>
+
+      <!-- Landing Screen -->
+      <div id="landing" class="card">
+        <h2>Create or Join a Room</h2>
+        <input id="alias" placeholder="Enter your alias" />
+        <input id="roomId" placeholder="Enter room ID" />
+
+        <div class="buttons">
+          <button onclick="createRoom()" class="btn-primary">
+            Create Room
+          </button>
+          <button onclick="joinRoom()" class="btn-secondary">Join Room</button>
+        </div>
+
+        <h3>Available Rooms</h3>
+        <ul id="rooms"></ul>
+
+        <p id="status" class="status"></p>
+      </div>
+
+      <!-- Game Screen -->
+      <div id="game" class="hidden">
+        <div class="card">
+          <div id="players" class="players-container"></div>
+
+          <h2>Make Your Choice</h2>
+
+          <div class="choices">
+            <button onclick="sendChoice('rock')" class="choice-btn">
+              🪨 Rock
+            </button>
+            <button onclick="sendChoice('paper')" class="choice-btn">
+              📄 Paper
+            </button>
+            <button onclick="sendChoice('scissors')" class="choice-btn">
+              ✂️ Scissors
+            </button>
+          </div>
+
+          <p id="status" class="status"></p>
+
+          <h2 id="countdown" class="countdown"></h2>
+
+          <div id="result" class="result-section"></div>
+
+          <div class="buttons">
+            <button onclick="restartGame()" class="btn-primary">
+              Restart Game
+            </button>
+            <button onclick="goToLanding()" class="btn-secondary">
+              Back to Landing
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
